@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Administrator room management: filterable table (left) + add/edit form (right). -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartstay.controller.RoomController"
+      styleClass="page" spacing="16">
+
+    <VBox spacing="2">
+        <Label text="Room Management" styleClass="page-title"/>
+        <Label text="Add, update and remove rooms, and manage their availability status."
+               styleClass="page-subtitle"/>
+    </VBox>
+
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+            <HBox styleClass="toolbar" spacing="8" alignment="CENTER_LEFT">
+                <Label text="Filter" styleClass="field-label" minWidth="-Infinity"/>
+                <ComboBox fx:id="filterTypeCombo" promptText="Any type" prefWidth="150" minWidth="-Infinity"
+                          onAction="#handleFilter"/>
+                <ComboBox fx:id="filterStatusCombo" promptText="Any status" prefWidth="170" minWidth="-Infinity"
+                          onAction="#handleFilter"/>
+                <ComboBox fx:id="filterBedCombo" promptText="Any bed" prefWidth="120" minWidth="-Infinity"
+                          onAction="#handleFilter"/>
+                <Button text="Clear filters" styleClass="button-link" minWidth="-Infinity"
+                        onAction="#handleClearFilter"/>
+            </HBox>
+            <TableView fx:id="roomTable" VBox.vgrow="ALWAYS"/>
+            <HBox styleClass="toolbar" spacing="8" alignment="CENTER_LEFT">
+                <Label text="Set selected room to" styleClass="field-label" minWidth="-Infinity"/>
+                <Button text="Available" userData="AVAILABLE" styleClass="button-secondary"
+                        onAction="#handleChangeStatus"/>
+                <Button text="Reserved" userData="RESERVED" styleClass="button-secondary"
+                        onAction="#handleChangeStatus"/>
+                <Button text="Under Maintenance" userData="UNDER_MAINTENANCE" styleClass="button-secondary"
+                        onAction="#handleChangeStatus"/>
+            </HBox>
+        </VBox>
+
+        <VBox styleClass="card, form-card" spacing="8" prefWidth="290" minWidth="270">
+            <Label fx:id="formTitleLabel" text="Add a room" styleClass="section-title"/>
+            <Label text="Room ID" styleClass="field-label"/>
+            <TextField fx:id="roomIdField" promptText="e.g. 105"/>
+            <Label text="Room type" styleClass="field-label"/>
+            <ComboBox fx:id="roomTypeCombo" promptText="Select room type" maxWidth="Infinity"/>
+            <Label text="Bed type" styleClass="field-label"/>
+            <ComboBox fx:id="bedTypeCombo" promptText="Select bed type" maxWidth="Infinity"/>
+            <Label text="Availability status" styleClass="field-label"/>
+            <ComboBox fx:id="statusCombo" maxWidth="Infinity"/>
+            <Label text="The daily rate, tax and capacity come from the room type." wrapText="true"
+                   styleClass="hint"/>
+            <Button fx:id="addButton" text="Add room" styleClass="button-primary" maxWidth="Infinity"
+                    onAction="#handleAdd"/>
+            <Button fx:id="updateButton" text="Save changes" styleClass="button-primary" maxWidth="Infinity"
+                    onAction="#handleUpdate"/>
+            <Button fx:id="removeButton" text="Remove room" styleClass="button-danger" maxWidth="Infinity"
+                    onAction="#handleRemove"/>
+            <Button text="Clear form" styleClass="button-link" onAction="#handleClearForm"/>
+        </VBox>
+    </HBox>
+</VBox>
