@@ -1,0 +1,105 @@
+@startuml 02a-services
+!pragma layout smetana
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4F6F
+  ArrowColor #2F4F6F
+  HeaderBackgroundColor #DCE6F0
+}
+title SmartStay Hotel Booking System - Service Layer (use cases and transactions)\nStudent ID: 358842
+
+package "com.smartstay.service" {
+  class "358842AuthService" as AuthService {
+    - {static} ITERATIONS : int = 65536
+    - {static} KEY_LENGTH_BITS : int = 256
+    - adminDao : 358842AdminDao
+    + 358842AuthService()
+    + login(username : String, password : String) : 358842Administrator
+    + {static} hashPassword(password : String, saltHex : String) : String
+  }
+
+  class "358842GuestService" as GuestService {
+    - guestDao : 358842GuestDao
+    - database : 358842DatabaseConnection
+    + 358842GuestService()
+    + register(nicPassport : String, fullName : String, contactNumber : String, email : String) : 358842Guest
+    + findAll() : List<358842Guest>
+    + findByNicPassport(nicPassport : String) : Optional<358842Guest>
+    + search(query : String) : List<358842Guest>
+  }
+
+  class "358842RoomService" as RoomService {
+    - roomDao : 358842RoomDao
+    - roomTypeDao : 358842RoomTypeDao
+    - reservationDao : 358842ReservationDao
+    - database : 358842DatabaseConnection
+    + 358842RoomService()
+    + findAllRoomTypes() : List<358842RoomType>
+    + findAllRooms() : List<358842Room>
+    + addRoom(roomId : String, roomType : 358842RoomType, bedType : 358842BedType, status : 358842RoomStatus) : 358842Room
+    + updateRoom(room : 358842Room) : void
+    + changeStatus(roomId : String, status : 358842RoomStatus) : void
+    + removeRoom(roomId : String) : void
+    + filterRooms(rooms : List<358842Room>, roomType : 358842RoomType, status : 358842RoomStatus, bedType : 358842BedType) : List<358842Room>
+  }
+
+  class "358842ReservationService" as ReservationService {
+    - reservationDao : 358842ReservationDao
+    - roomDao : 358842RoomDao
+    - invoiceDao : 358842InvoiceDao
+    - database : 358842DatabaseConnection
+    - validator : 358842ReservationValidator
+    - calculator : 358842InvoiceCalculator
+    - availabilityFinder : 358842AvailabilityFinder
+    + 358842ReservationService()
+    + findAvailableRooms(roomType : 358842RoomType, checkIn : LocalDate, checkOut : LocalDate) : List<358842Room>
+    + book(guest : 358842Guest, roomId : String, numberOfGuests : int, checkIn : LocalDate, checkOut : LocalDate) : 358842Reservation
+    + modify(bookingId : int, checkIn : LocalDate, checkOut : LocalDate, numberOfGuests : int) : 358842Reservation
+    + checkChangeAllowed(reservation : 358842Reservation) : void
+    + cancel(bookingId : int) : void
+    + findAll() : List<358842Reservation>
+    + buildSearchIndex() : 358842ReservationSearch
+    - findExisting(bookingId : int) : 358842Reservation
+  }
+  class "358842ReservationValidator" as ReservationValidator
+  class "358842AvailabilityFinder" as AvailabilityFinder
+  class "358842ReservationSearch" as ReservationSearch
+}
+
+package "com.smartstay.dao" <<Rectangle>> {
+  class "358842AdminDao" as AdminDao
+  class "358842GuestDao" as GuestDao
+  class "358842RoomDao" as RoomDao
+  class "358842RoomTypeDao" as RoomTypeDao
+  class "358842ReservationDao" as ReservationDao
+  class "358842InvoiceDao" as InvoiceDao
+}
+package "com.smartstay.billing" <<Rectangle>> {
+  class "358842InvoiceCalculator" as InvoiceCalculator
+}
+package "com.smartstay.config" <<Rectangle>> {
+  class "358842DatabaseConnection" as DatabaseConnection <<Singleton>>
+}
+
+' ---------- Service dependencies (DAO details in diagram 03, helpers in diagram 02b) ----------
+AuthService --> "1" AdminDao
+GuestService --> "1" GuestDao
+RoomService --> "1" RoomDao
+RoomService --> "1" RoomTypeDao
+RoomService --> "1" ReservationDao
+ReservationService --> "1" ReservationDao
+ReservationService --> "1" RoomDao
+ReservationService --> "1" InvoiceDao
+ReservationService *-- "1" ReservationValidator
+ReservationService *-- "1" AvailabilityFinder
+ReservationService *-- "1" InvoiceCalculator
+ReservationService ..> ReservationSearch : <<create>>
+ReservationService ..> DatabaseConnection : inTransaction()
+GuestService ..> DatabaseConnection : inTransaction()
+RoomService ..> DatabaseConnection : inTransaction()
+
+@enduml

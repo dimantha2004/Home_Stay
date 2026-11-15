@@ -1,0 +1,109 @@
+@startuml 02b-algorithms-configuration
+!pragma layout smetana
+left to right direction
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4F6F
+  ArrowColor #2F4F6F
+  HeaderBackgroundColor #DCE6F0
+}
+title SmartStay Hotel Booking System - Algorithms, Configuration & Exceptions\nStudent ID: 358842
+
+package "com.smartstay.service" {
+  class "358842ReservationValidator" as ReservationValidator {
+    - {static} DATE_FORMAT : DateTimeFormatter
+    - clock : Clock
+    + 358842ReservationValidator(clock : Clock)
+    + validateStayDates(checkIn : LocalDate, checkOut : LocalDate) : void
+    + validateGuestCount(roomType : 358842RoomType, numberOfGuests : int) : void
+    + validateRoomBookable(room : 358842Room) : void
+    + validateNoOverlap(checkIn : LocalDate, checkOut : LocalDate, existing : List<358842Reservation>, ignoreBookingId : int) : void
+    + validateChangeAllowed(reservation : 358842Reservation) : void
+    + changeCutoff(checkIn : LocalDate) : LocalDateTime
+  }
+
+  class "358842AvailabilityFinder" as AvailabilityFinder {
+    + findAvailableRooms(rooms : List<358842Room>, reservations : List<358842Reservation>, roomType : 358842RoomType, checkIn : LocalDate, checkOut : LocalDate) : List<358842Room>
+  }
+
+  class "358842ReservationSearch" as ReservationSearch {
+    + {static} BY_CHECK_IN : Comparator<358842Reservation>
+    - byBookingId : HashMap<Integer, 358842Reservation>
+    - sortedByCheckIn : ArrayList<358842Reservation>
+    + 358842ReservationSearch(reservations : Collection<358842Reservation>)
+    + findByBookingId(bookingId : int) : Optional<358842Reservation>
+    + findByGuestName(namePart : String) : List<358842Reservation>
+    + findByCheckInDate(date : LocalDate) : List<358842Reservation>
+    + getSortedByCheckIn() : List<358842Reservation>
+    - lowerBound(date : LocalDate) : int
+  }
+  class "358842ReservationService" as ReservationService
+}
+
+package "com.smartstay.config" {
+
+  class "358842DatabaseConnection" as DatabaseConnection <<Singleton>> {
+    - {static} CONFIG_FILE : String = "/config/db.properties"
+    - {static} instance : 358842DatabaseConnection
+    - url : String
+    - username : String
+    - password : String
+    - 358842DatabaseConnection()
+    + {static} getInstance() : 358842DatabaseConnection
+    + getConnection() : Connection
+    + <R> inTransaction(work : 358842SqlWork<R>) : R
+  }
+
+  interface "358842SqlWork<R>" as SqlWork <<functional>> {
+    + run(connection : Connection) : R
+  }
+
+  class "358842BookingPolicy" as BookingPolicy <<utility>> {
+    + {static} BOOKING_ADVANCE : BigDecimal = 10000.00
+    + {static} MIN_DAYS_IN_ADVANCE : int = 2
+    + {static} CHANGE_CUTOFF_HOURS : int = 24
+    + {static} CHECK_IN_TIME : LocalTime = 14:00
+    + {static} LONG_STAY_MIN_NIGHTS : int = 5
+    + {static} LONG_STAY_DISCOUNT_RATE : BigDecimal = 0.12
+    - 358842BookingPolicy()
+  }
+}
+
+package "com.smartstay.exception" {
+  class "358842ValidationException" as ValidationException {
+    + 358842ValidationException(message : String)
+  }
+  class "358842DataAccessException" as DataAccessException {
+    + 358842DataAccessException(message : String, cause : Throwable)
+  }
+  class RuntimeException
+}
+
+package "com.smartstay.model" <<Rectangle>> {
+  class "358842Reservation" as Reservation
+}
+
+ReservationSearch o-- "0..*" Reservation : indexes >
+ReservationService *-- "1" ReservationValidator
+ReservationService *-- "1" AvailabilityFinder
+ReservationService ..> ReservationSearch : <<create>>
+ReservationService ..> DatabaseConnection : inTransaction()
+DatabaseConnection ..> SqlWork : executes
+ReservationValidator ..> BookingPolicy
+ReservationValidator ..> ValidationException : throws
+DatabaseConnection ..> DataAccessException : throws
+
+RuntimeException <|-- ValidationException
+RuntimeException <|-- DataAccessException
+
+note bottom of ReservationSearch
+  Aggregation: indexes shared Reservation objects
+  that it does not own or create.
+  HashMap  -> O(1) booking-ID lookup
+  ArrayList sorted by check-in -> binary search
+end note
+
+@enduml
