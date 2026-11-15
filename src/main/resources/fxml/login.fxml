@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Start screen: brand panel (left) + administrator sign-in / guest entry (right). -->
+<HBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartstay.controller.LoginController"
+      styleClass="login-root">
+
+    <VBox styleClass="brand-panel" HBox.hgrow="ALWAYS" spacing="12">
+        <Label text="SmartStay" styleClass="brand-title"/>
+        <Label text="Hotel Booking System" styleClass="brand-subtitle"/>
+        <Label styleClass="brand-tagline" wrapText="true"
+               text="Reservations, room management and invoicing for SmartStay hotels across Sri Lanka."/>
+    </VBox>
+
+    <VBox styleClass="login-panel" prefWidth="460">
+        <VBox styleClass="card" spacing="10" maxWidth="360">
+            <Label text="Administrator sign in" styleClass="card-title"/>
+            <Label text="Username" styleClass="field-label"/>
+            <TextField fx:id="usernameField" promptText="e.g. admin"/>
+            <Label text="Password" styleClass="field-label"/>
+            <PasswordField fx:id="passwordField" promptText="Password" onAction="#handleLogin"/>
+            <Label fx:id="errorLabel" styleClass="error-label" wrapText="true" managed="false" visible="false"/>
+            <Button text="Sign in" styleClass="button-primary" maxWidth="Infinity" defaultButton="true"
+                    onAction="#handleLogin"/>
+            <Separator/>
+            <Button text="Continue as guest" styleClass="button-secondary" maxWidth="Infinity"
+                    onAction="#handleGuestEntry"/>
+            <Label styleClass="hint" wrapText="true"
+                   text="Guests can register, search rooms, book and manage their reservations."/>
+        </VBox>
+    </VBox>
+</HBox>

@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Administrator dashboard: key counts + check-ins in the next 7 days. -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartstay.controller.DashboardController"
+      styleClass="page" spacing="18">
+
+    <VBox spacing="2">
+        <Label text="Dashboard" styleClass="page-title"/>
+        <Label fx:id="dateLabel" styleClass="page-subtitle"/>
+    </VBox>
+
+    <HBox spacing="14">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label fx:id="totalRoomsLabel" styleClass="stat-value"/>
+            <Label text="Total rooms" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card, stat-card-success" HBox.hgrow="ALWAYS">
+            <Label fx:id="availableRoomsLabel" styleClass="stat-value"/>
+            <Label text="Rooms available" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card, stat-card-warning" HBox.hgrow="ALWAYS">
+            <Label fx:id="maintenanceRoomsLabel" styleClass="stat-value"/>
+            <Label text="Under maintenance" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label fx:id="todayCheckInsLabel" styleClass="stat-value"/>
+            <Label text="Check-ins today" styleClass="stat-label"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label fx:id="upcomingBookingsLabel" styleClass="stat-value"/>
+            <Label text="Upcoming bookings" styleClass="stat-label"/>
+        </VBox>
+    </HBox>
+
+    <Label text="Check-ins in the next 7 days" styleClass="section-title"/>
+    <TableView fx:id="upcomingTable" VBox.vgrow="ALWAYS"/>
+</VBox>
