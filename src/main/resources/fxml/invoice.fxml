@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Detailed invoice: header, guest/room/stay details, 5-step breakdown, final amount. -->
+<VBox xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.smartstay.controller.InvoiceController"
+      styleClass="invoice" spacing="14" prefWidth="760">
+
+    <HBox alignment="CENTER_LEFT">
+        <VBox spacing="2">
+            <Label text="SmartStay Hotels" styleClass="invoice-brand"/>
+            <Label text="Sri Lanka" styleClass="hint"/>
+        </VBox>
+        <Region HBox.hgrow="ALWAYS"/>
+        <VBox spacing="2" alignment="CENTER_RIGHT">
+            <Label text="INVOICE" styleClass="invoice-title"/>
+            <Label fx:id="invoiceMetaLabel" styleClass="hint" textAlignment="RIGHT"/>
+        </VBox>
+    </HBox>
+
+    <Label fx:id="statusBanner" styleClass="banner-danger" maxWidth="Infinity" wrapText="true"
+           managed="false" visible="false"/>
+
+    <HBox spacing="12">
+        <VBox styleClass="invoice-box" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="GUEST" styleClass="invoice-section"/>
+            <Label fx:id="guestDetailsLabel" wrapText="true"/>
+        </VBox>
+        <VBox styleClass="invoice-box" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="ROOM" styleClass="invoice-section"/>
+            <Label fx:id="roomDetailsLabel" wrapText="true"/>
+        </VBox>
+        <VBox styleClass="invoice-box" spacing="6" HBox.hgrow="ALWAYS">
+            <Label text="STAY" styleClass="invoice-section"/>
+            <Label fx:id="stayDetailsLabel" wrapText="true"/>
+        </VBox>
+    </HBox>
+
+    <Label text="CHARGES" styleClass="invoice-section"/>
+    <GridPane fx:id="breakdownGrid" styleClass="invoice-grid" hgap="16" vgap="8">
+        <columnConstraints>
+            <ColumnConstraints minWidth="200"/>
+            <ColumnConstraints hgrow="ALWAYS"/>
+            <ColumnConstraints halignment="RIGHT" minWidth="140"/>
+        </columnConstraints>
+    </GridPane>
+
+    <HBox styleClass="invoice-total" alignment="CENTER_LEFT">
+        <Label fx:id="finalCaptionLabel" styleClass="invoice-total-caption"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="finalAmountLabel" styleClass="invoice-amount"/>
+    </HBox>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Close" styleClass="button-primary" defaultButton="true" onAction="#handleClose"/>
+    </HBox>
+</VBox>
