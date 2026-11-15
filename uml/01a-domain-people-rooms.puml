@@ -1,0 +1,133 @@
+@startuml 01a-domain-people-rooms
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4F6F
+  ArrowColor #2F4F6F
+  HeaderBackgroundColor #DCE6F0
+}
+title SmartStay Hotel Booking System - Domain Model: People and Rooms\nStudent ID: 358842
+
+package "com.smartstay.model" {
+  abstract class "358842Person" as Person {
+    - {static} NAME_PATTERN : Pattern
+    - {static} EMAIL_PATTERN : Pattern
+    - {static} MAX_LENGTH : int = 100
+    - fullName : String
+    - email : String
+    # 358842Person(fullName : String, email : String)
+    + getFullName() : String
+    + setFullName(fullName : String) : void
+    + getEmail() : String
+    + setEmail(email : String) : void
+    + {abstract} getRole() : String
+    # {static} requireText(value : String, fieldName : String) : String
+  }
+
+  class "358842Guest" as Guest {
+    - {static} NIC_PASSPORT_PATTERN : Pattern
+    - {static} CONTACT_PATTERN : Pattern
+    - guestId : int
+    - nicPassport : String {readOnly}
+    - contactNumber : String
+    + 358842Guest(guestId : int, nicPassport : String, fullName : String, contactNumber : String, email : String)
+    + getGuestId() : int
+    + setGuestId(guestId : int) : void
+    + getNicPassport() : String
+    + getContactNumber() : String
+    + setContactNumber(contactNumber : String) : void
+    + getRole() : String
+    + toString() : String
+  }
+
+  class "358842Administrator" as Administrator {
+    - adminId : int
+    - username : String
+    - passwordHash : String
+    - salt : String
+    + 358842Administrator(adminId : int, username : String, passwordHash : String, salt : String, fullName : String, email : String)
+    + getAdminId() : int
+    + getUsername() : String
+    + getPasswordHash() : String
+    + getSalt() : String
+    + getRole() : String
+  }
+
+  class "358842RoomType" as RoomType {
+    - typeCode : String
+    - displayName : String
+    - dailyRate : BigDecimal
+    - complimentaryBreakfast : boolean
+    - extraGuestCharge : BigDecimal
+    - taxRate : BigDecimal
+    - baseCapacity : int
+    - maxOccupancy : int
+    + 358842RoomType(typeCode : String, displayName : String, dailyRate : BigDecimal, complimentaryBreakfast : boolean, extraGuestCharge : BigDecimal, taxRate : BigDecimal, baseCapacity : int, maxOccupancy : int)
+    + getTypeCode() : String
+    + getDisplayName() : String
+    + getDailyRate() : BigDecimal
+    + hasComplimentaryBreakfast() : boolean
+    + getExtraGuestCharge() : BigDecimal
+    + getTaxRate() : BigDecimal
+    + getBaseCapacity() : int
+    + getMaxOccupancy() : int
+    + extraGuestsFor(numberOfGuests : int) : int
+    + equals(other : Object) : boolean
+    + hashCode() : int
+    + toString() : String
+  }
+
+  class "358842Room" as Room {
+    - {static} ROOM_ID_PATTERN : Pattern
+    - roomId : String {readOnly}
+    - roomType : 358842RoomType
+    - bedType : 358842BedType
+    - status : 358842RoomStatus
+    - active : boolean
+    + 358842Room(roomId : String, roomType : 358842RoomType, bedType : 358842BedType, status : 358842RoomStatus)
+    + getRoomId() : String
+    + getRoomType() : 358842RoomType
+    + setRoomType(roomType : 358842RoomType) : void
+    + getBedType() : 358842BedType
+    + setBedType(bedType : 358842BedType) : void
+    + getStatus() : 358842RoomStatus
+    + setStatus(status : 358842RoomStatus) : void
+    + isActive() : boolean
+    + setActive(active : boolean) : void
+    + getDailyRate() : BigDecimal
+    + isBookable() : boolean
+  }
+
+  enum "358842BedType" as BedType {
+    SINGLE
+    DOUBLE
+    QUEEN
+    KING
+    - label : String
+    + getLabel() : String
+    + toString() : String
+  }
+
+  enum "358842RoomStatus" as RoomStatus {
+    AVAILABLE
+    RESERVED
+    UNDER_MAINTENANCE
+    - label : String
+    + getLabel() : String
+    + toString() : String
+  }
+}
+
+' ---------- Inheritance ----------
+Person <|-- Guest
+Person <|-- Administrator
+
+' ---------- Associations with multiplicities ----------
+Room "0..*" --> "1" RoomType : is of type >
+Room --> "1" BedType : bedType
+Room --> "1" RoomStatus : status
+
+@enduml

@@ -1,0 +1,131 @@
+@startuml 01b-domain-reservations-billing
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4F6F
+  ArrowColor #2F4F6F
+  HeaderBackgroundColor #DCE6F0
+}
+title SmartStay Hotel Booking System - Domain Model: Reservations and Billing\nStudent ID: 358842
+
+package "com.smartstay.model" {
+  class "358842Reservation" as Reservation {
+    - bookingId : int
+    - guest : 358842Guest
+    - room : 358842Room
+    - checkIn : LocalDate
+    - checkOut : LocalDate
+    - numberOfGuests : int
+    - advancePaid : BigDecimal
+    - status : 358842ReservationStatus
+    - createdAt : LocalDateTime
+    - invoice : 358842Invoice
+    + 358842Reservation(bookingId : int, guest : 358842Guest, room : 358842Room, checkIn : LocalDate, checkOut : LocalDate, numberOfGuests : int, advancePaid : BigDecimal, status : 358842ReservationStatus, createdAt : LocalDateTime)
+    + getBookingId() : int
+    + setBookingId(bookingId : int) : void
+    + getGuest() : 358842Guest
+    + getRoom() : 358842Room
+    + getCheckIn() : LocalDate
+    + getCheckOut() : LocalDate
+    + setStayDates(checkIn : LocalDate, checkOut : LocalDate) : void
+    + getNumberOfGuests() : int
+    + setNumberOfGuests(numberOfGuests : int) : void
+    + getAdvancePaid() : BigDecimal
+    + getStatus() : 358842ReservationStatus
+    + setStatus(status : 358842ReservationStatus) : void
+    + getCreatedAt() : LocalDateTime
+    + getInvoice() : 358842Invoice
+    + setInvoice(invoice : 358842Invoice) : void
+    + getNights() : int
+    + isActive() : boolean
+    + overlaps(otherCheckIn : LocalDate, otherCheckOut : LocalDate) : boolean
+  }
+
+  class "358842Invoice" as Invoice {
+    - invoiceId : int
+    - nights : int
+    - dailyRate : BigDecimal
+    - extraGuests : int
+    - baseCharge : BigDecimal
+    - extraGuestCharge : BigDecimal
+    - discount : BigDecimal
+    - taxRate : BigDecimal
+    - tax : BigDecimal
+    - advance : BigDecimal
+    - finalAmount : BigDecimal
+    - generatedAt : LocalDateTime
+    + 358842Invoice(invoiceId : int, nights : int, dailyRate : BigDecimal, extraGuests : int, baseCharge : BigDecimal, extraGuestCharge : BigDecimal, discount : BigDecimal, taxRate : BigDecimal, tax : BigDecimal, advance : BigDecimal, finalAmount : BigDecimal, generatedAt : LocalDateTime)
+    + getInvoiceId() : int
+    + setInvoiceId(invoiceId : int) : void
+    + getNights() : int
+    + getDailyRate() : BigDecimal
+    + getExtraGuests() : int
+    + getBaseCharge() : BigDecimal
+    + getExtraGuestCharge() : BigDecimal
+    + getDiscount() : BigDecimal
+    + getTaxRate() : BigDecimal
+    + getTax() : BigDecimal
+    + getAdvance() : BigDecimal
+    + getFinalAmount() : BigDecimal
+    + getGeneratedAt() : LocalDateTime
+    + getSubtotal() : BigDecimal
+    + getTotalBeforeAdvance() : BigDecimal
+    + isRefundDue() : boolean
+  }
+
+  enum "358842ReservationStatus" as ReservationStatus {
+    CONFIRMED
+    CANCELLED
+    - label : String
+    + getLabel() : String
+    + toString() : String
+  }
+  class "358842Guest" as Guest
+  class "358842Room" as Room
+}
+
+package "com.smartstay.billing" {
+
+  interface "358842DiscountStrategy" as DiscountStrategy <<Strategy>> {
+    + calculateDiscount(baseCharge : BigDecimal) : BigDecimal
+    + getDescription() : String
+    + {static} forNights(nights : int) : 358842DiscountStrategy
+  }
+
+  class "358842LongStayDiscount" as LongStayDiscount {
+    - rate : BigDecimal
+    + 358842LongStayDiscount(rate : BigDecimal)
+    + calculateDiscount(baseCharge : BigDecimal) : BigDecimal
+    + getDescription() : String
+  }
+
+  class "358842NoDiscount" as NoDiscount {
+    + calculateDiscount(baseCharge : BigDecimal) : BigDecimal
+    + getDescription() : String
+  }
+
+  class "358842InvoiceCalculator" as InvoiceCalculator {
+    + calculate(reservation : 358842Reservation) : 358842Invoice
+    - money(amount : BigDecimal) : BigDecimal
+  }
+}
+
+' ---------- Associations with multiplicities (Guest and Room detailed in diagram 01a) ----------
+Guest "1" <-- "0..*" Reservation : made by <
+Room "1" <-- "0..*" Reservation : books <
+Reservation --> "1" ReservationStatus : status
+
+' ---------- Composition: an invoice cannot exist without its reservation ----------
+Reservation "1" *-- "0..1" Invoice : owns >
+
+' ---------- Strategy pattern ----------
+DiscountStrategy <|.. LongStayDiscount
+DiscountStrategy <|.. NoDiscount
+InvoiceCalculator ..> DiscountStrategy : selects via forNights()
+InvoiceCalculator ..> Reservation : reads
+InvoiceCalculator ..> Invoice : <<create>>
+
+@enduml
