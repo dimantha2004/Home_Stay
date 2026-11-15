@@ -1,0 +1,96 @@
+PASS TC-AU-01 -> Login succeeded: admin
+PASS TC-AU-02 -> Rejected: "Invalid username or password."
+PASS TC-AU-03 -> Rejected: "Invalid username or password."
+PASS TC-AU-04 -> Rejected: "Please enter both username and password."
+PASS TC-GR-01 -> Saved as guest #8 (Amaya Perera)
+PASS TC-GR-02 -> Saved as guest #9
+PASS TC-GR-03 -> Saved with NIC 901234567V and contact 0771239876
+PASS TC-GR-04 -> Rejected: "A guest with NIC/Passport 200045678912 is already registered."
+PASS TC-GR-05 -> Rejected: "Full name is required."
+PASS TC-GR-06 -> Rejected: "Please enter a valid email address, e.g. name@example.com."
+PASS TC-GR-07 -> Rejected: "Contact number must be 9-15 digits, optionally starting with + (e.g. 0771234567)."
+PASS TC-GR-08 -> Rejected: "Contact number must be 9-15 digits, optionally starting with + (e.g. 0771234567)."
+PASS TC-GR-09 -> Saved as guest #12
+PASS TC-GR-10 -> Rejected: "NIC/Passport must be 6-12 letters or digits (e.g. 199012345678, 958765432V, N1234567)."
+PASS TC-GR-11 -> Saved as guest #13
+PASS TC-GR-12 -> Rejected: "NIC/Passport must be 6-12 letters or digits (e.g. 199012345678, 958765432V, N1234567)."
+PASS TC-GR-13 -> Rejected: "Full name may contain only letters, spaces, apostrophes, dots and hyphens (max 100)."
+PASS TC-GR-14 -> Amaya Perera, Nimal Perera
+PASS TC-GR-15 -> John Smith
+PASS TC-RM-01 -> 14 rooms listed
+PASS TC-RM-02 -> Room 501 added and listed
+PASS TC-RM-03 -> Rejected: "Room ID 501 is already in use (including previously removed rooms)."
+PASS TC-RM-04 -> Rejected: "Room ID is required."
+PASS TC-RM-05 -> Rejected: "Room ID must be 1-10 letters, digits or hyphens (e.g. 101)."
+PASS TC-RM-06 -> Rejected: "Please select a room type."
+PASS TC-RM-07 -> Rejected: "Please select a bed type."
+PASS TC-RM-08 -> Room 501 is Family Suite / Queen, rate LKR 18000.00
+PASS TC-RM-09 -> Room 501 status is Under Maintenance
+PASS TC-RM-10 -> 104
+PASS TC-RM-11 -> 204, 301, 303, 401, 402
+PASS TC-RM-12 -> Rejected: "Room 101 has 2 current or upcoming reservation(s) and cannot be removed. Set it to Under Maintenance or cancel those reservations first."
+PASS TC-RM-13 -> Rejected: "Room 102 has 1 current or upcoming reservation(s) and cannot be removed. Set it to Under Maintenance or cancel those reservations first."
+PASS TC-RM-14 -> Listed: false; database record active: false
+PASS TC-RM-15 -> Rejected: "Room ID 501 is already in use (including previously removed rooms)."
+PASS TC-RM-16 -> Rejected: "Room 999 does not exist."
+PASS TC-AV-01 -> 102, 103
+PASS TC-AV-02 -> 101, 102, 103
+PASS TC-AV-03 -> 201, 202, 203
+PASS TC-AV-04 -> 201, 202, 203
+PASS TC-AV-05 -> 101, 102, 103, 202, 203, 301, 302, 303, 401, 402, 403
+PASS TC-AV-06 -> 402, 403
+PASS TC-AV-07 -> Rejected: "Bookings must be made at least 2 days in advance. The earliest possible check-in date is 12 Nov 2026."
+PASS TC-AV-08 -> Rejected: "Check-out date must be after the check-in date (minimum stay is one night)."
+PASS TC-AV-09 -> Rejected: "Check-out date must be after the check-in date (minimum stay is one night)."
+PASS TC-AV-10 -> Rejected: "Please select both check-in and check-out dates."
+PASS TC-BK-01 -> Booked #1009 (room 302, 1 night(s))
+PASS TC-BK-02 -> Rejected: "Bookings must be made at least 2 days in advance. The earliest possible check-in date is 12 Nov 2026."
+PASS TC-BK-03 -> Rejected: "Bookings must be made at least 2 days in advance. The earliest possible check-in date is 12 Nov 2026."
+PASS TC-BK-04 -> Rejected: "Bookings must be made at least 2 days in advance. The earliest possible check-in date is 12 Nov 2026."
+PASS TC-BK-05 -> Rejected: "Room 201 is already booked from 15 Nov 2026 to 21 Nov 2026 (booking #1002). Please choose other dates or another room."
+PASS TC-BK-06 -> Rejected: "Room 201 is already booked from 15 Nov 2026 to 21 Nov 2026 (booking #1002). Please choose other dates or another room."
+PASS TC-BK-07 -> Rejected: "Room 201 is already booked from 15 Nov 2026 to 21 Nov 2026 (booking #1002). Please choose other dates or another room."
+PASS TC-BK-08 -> Booked #1010 (room 201, 2 night(s))
+PASS TC-BK-09 -> Rejected: "Room 204 is currently Reserved and cannot be reserved."
+PASS TC-BK-10 -> Rejected: "Room 104 is currently Under Maintenance and cannot be reserved."
+PASS TC-BK-11 -> Booked #1011 (room 202, 1 night(s))
+PASS TC-BK-12 -> Rejected: "A Deluxe room can accommodate at most 4 guests (2 included + extra guests)."
+PASS TC-BK-13 -> Rejected: "Number of guests must be at least 1."
+PASS TC-BK-14 -> Rejected: "Please select a registered guest before booking."
+PASS TC-BK-15 -> Booked #1012 (room 202, 4 night(s))
+PASS TC-BK-16 -> Status Confirmed; advance 10000.00
+PASS TC-BK-17 -> Rejected: "Room 999 does not exist."
+PASS TC-BK-18 -> 1 succeeded, 7 rejected
+PASS TC-IN-01 -> base 12000.00; extra 0.00; discount 0.00; tax 1200.00; advance 10000.00; payable 3200.00
+PASS TC-IN-02 -> base 36000.00; extra 0.00; discount 0.00; tax 4320.00; advance 10000.00; payable 30320.00
+PASS TC-IN-03 -> base 36000.00; extra 6000.00; discount 0.00; tax 5040.00; advance 10000.00; payable 37040.00
+PASS TC-IN-04 -> base 45000.00; extra 0.00; discount 5400.00; tax 4752.00; advance 10000.00; payable 34352.00
+PASS TC-IN-05 -> base 90000.00; extra 25000.00; discount 10800.00; tax 15630.00; advance 10000.00; payable 109830.00
+PASS TC-IN-06 -> base 14000.00; extra 0.00; discount 0.00; tax 2100.00; advance 10000.00; payable 6100.00
+PASS TC-IN-07 -> base 126000.00; extra 0.00; discount 15120.00; tax 16632.00; advance 10000.00; payable 117512.00
+PASS TC-IN-08 -> payable -3400.00; refund due: true
+PASS TC-IN-09 -> base 54000.00; extra 18000.00; discount 6480.00; tax 7862.40; advance 10000.00; payable 63382.40
+PASS TC-IN-10 -> 21 invoices checked, 0 mismatches
+PASS TC-SR-01 -> #1002 Kavindi Silva, room 201
+PASS TC-SR-02 -> Not found
+PASS TC-SR-03 -> #1001, #1006
+PASS TC-SR-04 -> #1002
+PASS TC-SR-05 -> No results
+PASS TC-SR-06 -> #1002
+PASS TC-SR-07 -> 8 reservations, in booking-ID order
+PASS TC-SR-08 -> No results
+PASS TC-SR-09 -> 21 reservations; ascending: true
+PASS TC-MD-01 -> 4 guests; payable 8400.00
+PASS TC-MD-02 -> Rejected: "Room 101 is already booked from 22 Nov 2026 to 25 Nov 2026 (booking #1007). Please choose other dates or another room."
+PASS TC-MD-03 -> Accepted; 2 nights; payable 3200.00
+PASS TC-MD-04 -> Rejected: "Reservation #1003 can no longer be modified or cancelled: changes are not allowed within 24 hours of check-in (deadline was 09 Nov 2026 14:00)."
+PASS TC-MD-05 -> Rejected: "Bookings must be made at least 2 days in advance. The earliest possible check-in date is 12 Nov 2026."
+PASS TC-MD-06 -> Rejected: "A Deluxe room can accommodate at most 4 guests (2 included + extra guests)."
+PASS TC-CN-01 -> Status Cancelled; available: 401, 402, 403
+PASS TC-CN-02 -> Rejected: "Reservation #1003 can no longer be modified or cancelled: changes are not allowed within 24 hours of check-in (deadline was 09 Nov 2026 14:00)."
+PASS TC-CN-03 -> Rejected: "Reservation #1005 can no longer be modified or cancelled: changes are not allowed within 24 hours of check-in (deadline was 06 Nov 2026 14:00)."
+PASS TC-CN-04 -> Rejected: "Reservation #1006 is already cancelled."
+PASS TC-CN-05 -> Rejected: "Reservation #1006 is already cancelled."
+PASS TC-CN-06 -> Rejected: "Booking #9999 was not found."
+
+94 passed, 0 failed -> documentation\test-cases\358842-system-test-results.md

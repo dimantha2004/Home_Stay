@@ -1,0 +1,26 @@
+# Run: 2026-11-10 03:38 SLST against database/sample-data.sql
+PASS register guest  -> id=8
+PASS duplicate NIC rejected  -> A guest with NIC/Passport SMOKE1234 is already registered.
+PASS guest search 'smoke'  -> 1
+PASS book 6 nights Deluxe 4 guests  -> #1009 payable 63382.40
+PASS overlap rejected  -> Room 203 is already booked from 10 Dec 2026 to 16 Dec 2026 (booking #1009). Please choose other dates or another room.
+PASS back-to-back accepted  -> #1010
+PASS availability excludes 203  -> 
+PASS 1-day-ahead booking rejected  -> Bookings must be made at least 2 days in advance. The earliest possible check-in date is 12 Nov 2026.
+PASS over max occupancy rejected  -> A Deluxe room can accommodate at most 4 guests (2 included + extra guests).
+PASS RESERVED-status room rejected  -> Room 204 is currently Reserved and cannot be reserved.
+PASS modify to 4 nights 2 guests  -> payable 30320.00
+PASS modify persisted (dates+invoice)  -> 2026-12-14 30320.00
+PASS cancel persisted  -> 
+PASS cancel twice rejected  -> Reservation #1010 is already cancelled.
+PASS 24h rule blocks #1003  -> Reservation #1003 can no longer be modified or cancelled: changes are not allowed within 24 hours of check-in (deadline was 09 Nov 2026 14:00).
+PASS unknown booking rejected  -> Booking #99999 was not found.
+PASS add room (id normalised)  -> T901
+PASS duplicate room id rejected  -> Room ID T901 is already in use (including previously removed rooms).
+PASS update + status persisted  -> Queen/Under Maintenance
+PASS filter maintenance rooms  -> 
+PASS remove room with bookings blocked  -> Room 203 has 1 current or upcoming reservation(s) and cannot be removed. Set it to Under Maintenance or cancel those reservations first.
+PASS remove free room (soft delete)  -> 
+PASS concurrent bookings: exactly one wins  -> 1 of 8 succeeded
+
+23 passed, 0 failed
