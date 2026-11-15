@@ -1,0 +1,129 @@
+@startuml 03-persistence
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4F6F
+  ArrowColor #2F4F6F
+  HeaderBackgroundColor #DCE6F0
+}
+title SmartStay Hotel Booking System - Persistence Layer (DAO + Template Method)\nStudent ID: 358842
+
+package "com.smartstay.dao" {
+
+  interface "358842Dao<T, K>" as Dao {
+    + findById(id : K) : Optional<T>
+    + findAll() : List<T>
+  }
+
+  abstract class "358842AbstractJdbcDao<T, K>" as AbstractJdbcDao {
+    # database : 358842DatabaseConnection
+    # 358842AbstractJdbcDao()
+    + findById(id : K) : Optional<T>
+    + findAll() : List<T>
+    # {abstract} mapRow(resultSet : ResultSet) : T
+    # {abstract} selectAllSql() : String
+    # {abstract} selectByIdSql() : String
+    # queryList(sql : String, params : Object...) : List<T>
+    # queryList(connection : Connection, sql : String, params : Object...) : List<T>
+    # queryOne(sql : String, params : Object...) : Optional<T>
+    # executeUpdate(connection : Connection, sql : String, params : Object...) : int
+    # executeInsert(connection : Connection, sql : String, params : Object...) : int
+    - {static} bind(statement : PreparedStatement, params : Object...) : void
+  }
+
+  class "358842RoomTypeDao" as RoomTypeDao {
+    ~ {static} COLUMNS : String
+    # mapRow(resultSet : ResultSet) : 358842RoomType
+    # selectAllSql() : String
+    # selectByIdSql() : String
+  }
+
+  class "358842RoomDao" as RoomDao {
+    ~ {static} COLUMNS : String
+    - {static} SELECT_ROOMS : String
+    - roomTypeDao : 358842RoomTypeDao
+    + findAllActive() : List<358842Room>
+    + lockById(connection : Connection, roomId : String) : Optional<358842Room>
+    + insert(connection : Connection, room : 358842Room) : void
+    + update(connection : Connection, room : 358842Room) : int
+    + updateStatus(connection : Connection, roomId : String, status : 358842RoomStatus) : int
+    + deactivate(connection : Connection, roomId : String) : void
+    # mapRow(resultSet : ResultSet) : 358842Room
+    # selectAllSql() : String
+    # selectByIdSql() : String
+  }
+
+  class "358842GuestDao" as GuestDao {
+    ~ {static} COLUMNS : String
+    - {static} SELECT_GUESTS : String
+    + findByNicPassport(nicPassport : String) : Optional<358842Guest>
+    + insert(connection : Connection, guest : 358842Guest) : int
+    # mapRow(resultSet : ResultSet) : 358842Guest
+    # selectAllSql() : String
+    # selectByIdSql() : String
+  }
+
+  class "358842ReservationDao" as ReservationDao {
+    - {static} SELECT_RESERVATIONS : String
+    - guestDao : 358842GuestDao
+    - roomDao : 358842RoomDao
+    - invoiceDao : 358842InvoiceDao
+    + findUpcomingConfirmed() : List<358842Reservation>
+    + findConfirmedByRoom(connection : Connection, roomId : String) : List<358842Reservation>
+    + insert(connection : Connection, reservation : 358842Reservation) : int
+    + updateStayDetails(connection : Connection, reservation : 358842Reservation) : void
+    + updateStatus(connection : Connection, bookingId : int, status : 358842ReservationStatus) : void
+    # mapRow(resultSet : ResultSet) : 358842Reservation
+    # selectAllSql() : String
+    # selectByIdSql() : String
+  }
+
+  class "358842InvoiceDao" as InvoiceDao {
+    ~ {static} COLUMNS : String
+    - {static} SELECT_INVOICES : String
+    + insert(connection : Connection, bookingId : int, invoice : 358842Invoice) : int
+    + update(connection : Connection, bookingId : int, invoice : 358842Invoice) : void
+    # mapRow(resultSet : ResultSet) : 358842Invoice
+    # selectAllSql() : String
+    # selectByIdSql() : String
+  }
+
+  class "358842AdminDao" as AdminDao {
+    - {static} SELECT_ADMINS : String
+    + findByUsername(username : String) : Optional<358842Administrator>
+    # mapRow(resultSet : ResultSet) : 358842Administrator
+    # selectAllSql() : String
+    # selectByIdSql() : String
+  }
+}
+
+package "com.smartstay.config" <<Rectangle>> {
+  class "358842DatabaseConnection" as DatabaseConnection <<Singleton>>
+}
+
+' ---------- Abstraction / inheritance in the DAO layer (Template Method) ----------
+Dao <|.. AbstractJdbcDao
+AbstractJdbcDao <|-- RoomTypeDao
+AbstractJdbcDao <|-- RoomDao
+AbstractJdbcDao <|-- GuestDao
+AbstractJdbcDao <|-- ReservationDao
+AbstractJdbcDao <|-- InvoiceDao
+AbstractJdbcDao <|-- AdminDao
+AbstractJdbcDao --> "1" DatabaseConnection : database
+
+' ---------- Row-mapping reuse: each table is mapped in exactly one DAO ----------
+RoomDao --> "1" RoomTypeDao : maps room type
+ReservationDao --> "1" GuestDao : maps guest
+ReservationDao --> "1" RoomDao : maps room
+ReservationDao --> "1" InvoiceDao : maps invoice
+
+note bottom of AbstractJdbcDao
+  Template Method: findAll()/findById() are written once here;
+  subclasses only supply the SQL and mapRow().
+  All queries use PreparedStatement parameters.
+end note
+
+@enduml

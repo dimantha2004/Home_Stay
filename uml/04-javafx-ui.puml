@@ -1,0 +1,258 @@
+@startuml 04-javafx-ui
+!pragma layout smetana
+skinparam classAttributeIconSize 0
+skinparam shadowing false
+skinparam defaultFontName Segoe UI
+skinparam class {
+  BackgroundColor #FFFFFF
+  BorderColor #2F4F6F
+  ArrowColor #2F4F6F
+  HeaderBackgroundColor #DCE6F0
+}
+title SmartStay Hotel Booking System - JavaFX Presentation Layer (FXML controllers)\nStudent ID: 358842
+
+package "com.smartstay" {
+  class "358842Launcher" as Launcher {
+    + {static} main(args : String[]) : void
+  }
+  class "358842SmartStayApp" as SmartStayApp {
+    + {static} STYLESHEET : String
+    + start(primaryStage : Stage) : void
+    - isDatabaseReachable() : boolean
+  }
+  class Application <<JavaFX>>
+}
+
+package "com.smartstay.controller" {
+
+  class "358842LoginController" as LoginController {
+    - usernameField : TextField
+    - passwordField : PasswordField
+    - errorLabel : Label
+    - authService : 358842AuthService
+    - handleLogin() : void
+    - handleGuestEntry() : void
+    - openMainWindow(admin : 358842Administrator) : void
+  }
+
+  class "358842MainController" as MainController {
+    - {static} ACTIVE_STYLE : String
+    - contentArea : StackPane
+    - adminMenu : VBox
+    - userLabel : Label
+    - dashboardButton : Button
+    - roomsButton : Button
+    - guestsButton : Button
+    - bookingButton : Button
+    - reservationsButton : Button
+    - logoutButton : Button
+    - currentAdmin : 358842Administrator
+    + setCurrentAdmin(admin : 358842Administrator) : void
+    - showDashboard() : void
+    - showRooms() : void
+    - showGuests() : void
+    - showBooking() : void
+    - showReservations() : void
+    - logout() : void
+    - <C> loadView(fxmlFile : String, navButton : Button) : C
+  }
+
+  class "358842DashboardController" as DashboardController {
+    - {static} UPCOMING_DAYS : int = 7
+    - dateLabel : Label
+    - totalRoomsLabel : Label
+    - availableRoomsLabel : Label
+    - maintenanceRoomsLabel : Label
+    - todayCheckInsLabel : Label
+    - upcomingBookingsLabel : Label
+    - upcomingTable : TableView<358842Reservation>
+    - roomService : 358842RoomService
+    - reservationService : 358842ReservationService
+    - initialize() : void
+    - refresh() : void
+  }
+
+  class "358842RoomController" as RoomController {
+    - roomTable : TableView<358842Room>
+    - formTitleLabel : Label
+    - roomIdField : TextField
+    - roomTypeCombo : ComboBox<358842RoomType>
+    - bedTypeCombo : ComboBox<358842BedType>
+    - statusCombo : ComboBox<358842RoomStatus>
+    - filterTypeCombo : ComboBox<358842RoomType>
+    - filterStatusCombo : ComboBox<358842RoomStatus>
+    - filterBedCombo : ComboBox<358842BedType>
+    - addButton : Button
+    - updateButton : Button
+    - removeButton : Button
+    - roomService : 358842RoomService
+    - allRooms : List<358842Room>
+    - initialize() : void
+    - handleAdd() : void
+    - handleUpdate() : void
+    - handleRemove() : void
+    - handleChangeStatus(event : ActionEvent) : void
+    - handleFilter() : void
+    - handleClearFilter() : void
+    - handleClearForm() : void
+    - refreshTable() : void
+    - showInForm(room : 358842Room) : void
+    - setEditMode(editing : boolean) : void
+    - selectRoom(roomId : String) : void
+    - requireSelection() : 358842Room
+  }
+
+  class "358842GuestController" as GuestController {
+    - nicPassportField : TextField
+    - fullNameField : TextField
+    - contactNumberField : TextField
+    - emailField : TextField
+    - searchField : TextField
+    - guestListPane : VBox
+    - guestTable : TableView<358842Guest>
+    - guestService : 358842GuestService
+    - initialize() : void
+    + setAdminMode(admin : boolean) : void
+    - handleRegister() : void
+    - handleSearch() : void
+    - clearForm() : void
+  }
+
+  class "358842BookingController" as BookingController {
+    - roomTypeCombo : ComboBox<358842RoomType>
+    - checkInPicker : DatePicker
+    - checkOutPicker : DatePicker
+    - resultLabel : Label
+    - availableRoomTable : TableView<358842Room>
+    - selectedRoomLabel : Label
+    - nicPassportField : TextField
+    - guestNameLabel : Label
+    - guestCountSpinner : Spinner<Integer>
+    - capacityHintLabel : Label
+    - emptyTableLabel : Label
+    - roomService : 358842RoomService
+    - guestService : 358842GuestService
+    - reservationService : 358842ReservationService
+    - initialize() : void
+    - handleSearchAvailability() : void
+    - handleFindGuest() : void
+    - handleBook() : void
+    - showSelectedRoom(room : 358842Room) : void
+  }
+
+  class "358842ReservationController" as ReservationController {
+    - {static} CANCELLED : PseudoClass
+    - reservationTable : TableView<358842Reservation>
+    - bookingIdField : TextField
+    - guestNameField : TextField
+    - checkInFilterPicker : DatePicker
+    - resultLabel : Label
+    - reservationService : 358842ReservationService
+    - searchIndex : 358842ReservationSearch
+    - initialize() : void
+    - handleSearchByBookingId() : void
+    - handleSearchByGuestName() : void
+    - handleFilterByCheckIn() : void
+    - handleShowAll() : void
+    - handleViewInvoice() : void
+    - handleModify() : void
+    - handleCancel() : void
+    - reload() : void
+    - show(reservations : List<358842Reservation>, description : String) : void
+    - requireSelection() : 358842Reservation
+    - showModifyDialog(reservation : 358842Reservation) : Optional<358842StayChanges>
+    - {static} payableText(reservation : 358842Reservation) : String
+    - {static} parseBookingId(text : String) : int
+  }
+
+  class "358842StayChanges" as StayChanges <<record>> {
+    + checkIn() : LocalDate
+    + checkOut() : LocalDate
+    + guests() : int
+  }
+
+  class "358842InvoiceController" as InvoiceController {
+    - invoiceMetaLabel : Label
+    - statusBanner : Label
+    - guestDetailsLabel : Label
+    - roomDetailsLabel : Label
+    - stayDetailsLabel : Label
+    - breakdownGrid : GridPane
+    - finalCaptionLabel : Label
+    - finalAmountLabel : Label
+    + {static} showDialog(reservation : 358842Reservation) : void
+    + setReservation(reservation : 358842Reservation) : void
+    - handleClose() : void
+    - addLine(row : int, item : String, detail : String, amount : BigDecimal, emphasised : boolean) : void
+  }
+}
+
+package "com.smartstay.util" {
+  class "358842UiHelper" as UiHelper <<utility>> {
+    - {static} PROMPT : PseudoClass
+    - {static} DATE_FORMAT : DateTimeFormatter
+    - {static} INPUT_DATE_FORMAT : DateTimeFormatter
+    - {static} DATE_TIME_FORMAT : DateTimeFormatter
+    - 358842UiHelper()
+    + {static} showError(message : String) : void
+    + {static} showInfo(title : String, message : String) : void
+    + {static} confirm(message : String) : boolean
+    + {static} run(action : Runnable) : void
+    + {static} formatMoney(amount : BigDecimal) : String
+    + {static} formatPercent(rate : BigDecimal) : String
+    + {static} formatDate(date : LocalDate) : String
+    + {static} formatDateTime(dateTime : LocalDateTime) : String
+    + {static} <T> addColumn(table : TableView<T>, title : String, getter : Function<T, String>) : TableColumn<T, String>
+    + {static} configureStayPickers(checkInPicker : DatePicker, checkOutPicker : DatePicker) : void
+    + {static} applyDateFormat(picker : DatePicker) : void
+    + {static} <T> keepPromptText(comboBox : ComboBox<T>) : void
+    - {static} createAlert(type : AlertType, title : String, message : String) : Alert
+  }
+}
+
+package "com.smartstay.service" <<Rectangle>> {
+  class "358842AuthService" as AuthService
+  class "358842GuestService" as GuestService
+  class "358842RoomService" as RoomService
+  class "358842ReservationService" as ReservationService
+  class "358842ReservationSearch" as ReservationSearch
+}
+
+Application <|-- SmartStayApp
+Launcher ..> SmartStayApp : launch()
+SmartStayApp ..> LoginController : loads login.fxml
+
+LoginController --> "1" AuthService
+LoginController ..> MainController : opens main.fxml
+MainController ..> DashboardController : loads
+MainController ..> RoomController : loads
+MainController ..> GuestController : loads, setAdminMode()
+MainController ..> BookingController : loads
+MainController ..> ReservationController : loads
+
+DashboardController --> "1" RoomService
+DashboardController --> "1" ReservationService
+RoomController --> "1" RoomService
+GuestController --> "1" GuestService
+BookingController --> "1" RoomService
+BookingController --> "1" GuestService
+BookingController --> "1" ReservationService
+ReservationController --> "1" ReservationService
+ReservationController o-- "1" ReservationSearch : searchIndex
+ReservationController +-- StayChanges
+ReservationController ..> InvoiceController : showDialog()
+BookingController ..> InvoiceController : showDialog()
+
+RoomController ..> UiHelper
+GuestController ..> UiHelper
+BookingController ..> UiHelper
+ReservationController ..> UiHelper
+DashboardController ..> UiHelper
+InvoiceController ..> UiHelper
+
+note bottom of UiHelper
+  Controllers only read input, call a service and show the result.
+  No SQL and no bill calculation happens in this layer.
+end note
+
+@enduml
